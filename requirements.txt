@@ -1,7 +1,5 @@
 python-telegram-bot==20.7
 google-generativeai==0.8.4
-groq==0.9.0
-openai==1.35.3
 fastapi==0.111.0
 uvicorn==0.30.1
 pymongo==4.7.3
@@ -12,19 +10,4 @@ PyGithub==2.3.0
 requests==2.32.3
 python-dotenv==1.0.1
 aiohttp==3.9.5
-httpx==0.27.0
 Pillow==10.3.0
-schedule==1.2.2
-APScheduler==3.10.4
-
-# CrewAI এবং Langchain স্থিতিশীল কম্বিনেশন
-crewai==0.30.11
-langchain==0.2.5
-langchain-google-genai==1.0.6
-
-# অতিরিক্ত নির্ভরতা যা crewai/langchain এর সাথে দ্বন্দ্ব এড়াতে সাহায্য করবে
-pydantic==2.7.4
-pydantic-core==2.18.2
-typing-extensions==4.11.0
-tenacity==8.2.3
-regex==2024.5.15
