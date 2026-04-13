@@ -274,8 +274,6 @@ async def handle_status(update, context):
     await update.message.reply_text("🔍 Checking platform status...")
     report = await officer.manual_ping() if officer else "Officer not running."
     await update.message.reply_text(report, parse_mode="Markdown")
-
-
 async def handle_ping(update, context):
     """Manual ping."""
     await update.message.reply_text("📡 Pinging all platforms...")
@@ -378,8 +376,12 @@ async def handle_finance(update, context):
     result = await data_entry.get_financial_summary()
     await update.message.reply_text(result, parse_mode="Markdown")
 
-
 async def handle_repo(update, context):
     """Show GitHub repo info."""
     result = await github_chef.get_repo_info()
     await update.message.reply_text(result, parse_mode="Markdown")
+    if __name__ == "__main__":
+    import uvicorn
+    import os
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
