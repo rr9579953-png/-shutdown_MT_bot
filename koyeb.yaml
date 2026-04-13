@@ -1,0 +1,22 @@
+name: r10bot
+services:
+  - name: r10bot-web
+    type: web
+    git:
+      repository: ""
+      branch: main
+    build:
+      dockerfile: Dockerfile
+    run:
+      command: uvicorn main:app --host 0.0.0.0 --port $PORT
+    ports:
+      - port: 8000
+        protocol: http
+    health_checks:
+      - path: /health
+        port: 8000
+        interval: 60
+        timeout: 10
+    env:
+      - key: PORT
+        value: "8000"
